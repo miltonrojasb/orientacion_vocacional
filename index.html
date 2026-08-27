@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumento de Orientación Vocacional — Ciencias Sociales y Humanas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #2A2D62 0%, #355C7D 30%, #6C5B7B 60%, #C06C84 85%, #F67280 100%);
+            background-size: 300% 300%;
+            animation: gradientShift 22s ease infinite;
+            z-index: -3;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .blob-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            filter: blur(2px);
+        }
+
+        .blob {
+            position: absolute;
+            opacity: 0.55;
+            filter: blur(30px);
+        }
+
+        .blob1 {
+            width: 420px; height: 420px;
+            top: -10%; left: -10%;
+            background: radial-gradient(circle at 30% 30%, #FF9AC1, #FF6B9D);
+            border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+            animation: morph1 18s ease-in-out infinite, drift1 26s ease-in-out infinite;
+        }
+
+        .blob2 {
+            width: 480px; height: 480px;
+            bottom: -15%; right: -10%;
+            background: radial-gradient(circle at 60% 40%, #6AD5EB, #2A9D8F);
+            border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+            animation: morph2 20s ease-in-out infinite, drift2 30s ease-in-out infinite;
+        }
+
+        .blob3 {
+            width: 340px; height: 340px;
+            top: 40%; left: 45%;
+            background: radial-gradient(circle at 40% 60%, #FFD86F, #FFB86F);
+            border-radius: 55% 45% 60% 40% / 40% 60% 40% 60%;
+            animation: morph3 16s ease-in-out infinite, drift3 24s ease-in-out infinite;
+        }
+
+        .blob4 {
+            width: 300px; height: 300px;
+            top: 5%; right: 5%;
+            background: radial-gradient(circle at 50% 50%, #B79CED, #7F77DD);
+            border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
+            animation: morph1 24s ease-in-out infinite reverse, drift1 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes morph1 {
+            0%, 100% { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
+            50% { border-radius: 40% 60% 45% 55% / 55% 45% 55% 45%; }
+        }
+        @keyframes morph2 {
+            0%, 100% { border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%; }
+            50% { border-radius: 60% 40% 55% 45% / 40% 60% 40% 60%; }
+        }
+        @keyframes morph3 {
+            0%, 100% { border-radius: 55% 45% 60% 40% / 40% 60% 40% 60%; }
+            50% { border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%; }
+        }
+
+        @keyframes drift1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, 40px) scale(1.08); }
+        }
+        @keyframes drift2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, -30px) scale(1.05); }
+        }
+        @keyframes drift3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, 50px) scale(0.95); }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+
+        .particle:nth-child(1) { width: 14px; height: 14px; top: 15%; left: 20%; background: #FFD86F; animation: floatP 14s infinite ease-in-out; }
+        .particle:nth-child(2) { width: 10px; height: 10px; top: 65%; left: 80%; background: #6AD5EB; animation: floatP 18s infinite ease-in-out reverse; }
+        .particle:nth-child(3) { width: 18px; height: 18px; top: 80%; left: 15%; background: #FF9AC1; animation: floatP 22s infinite ease-in-out; }
+        .particle:nth-child(4) { width: 12px; height: 12px; top: 30%; left: 70%; background: #B79CED; animation: floatP 16s infinite ease-in-out reverse; }
+        .particle:nth-child(5) { width: 8px; height: 8px; top: 50%; left: 50%; background: #2A9D8F; animation: floatP 20s infinite ease-in-out; }
+        .particle:nth-child(6) { width: 16px; height: 16px; top: 10%; left: 55%; background: #F67280; animation: floatP 24s infinite ease-in-out reverse; }
+
+        @keyframes floatP {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.35; }
+            50% { transform: translateY(-100px) translateX(50px); opacity: 0.7; }
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            padding: 42px;
+            margin: 20px 0;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78em;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #6C5B7B;
+            font-weight: 700;
+            background: #F3F0FA;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            color: #2A2D62;
+            font-size: 2.1em;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.05em;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .theory-note {
+            background: #F7F8FC;
+            border: 1px solid #E4E6F0;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin: 26px 0;
+            font-size: 0.92em;
+            color: #4A4A5A;
+            line-height: 1.7;
+        }
+
+        .theory-note strong { color: #2A2D62; }
+
+        .meta-row {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin: 24px 0 30px;
+            font-size: 0.92em;
+            color: #777;
+        }
+
+        .meta-item { display: flex; align-items: center; gap: 8px; }
+        .meta-item i { color: #C06C84; }
+
+        .progress-wrapper { margin: 0 0 32px; }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.92em;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ECECF3;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B9D, #6C5B7B, #2A9D8F);
+            transition: width 0.35s ease;
+            border-radius: 10px;
+        }
+
+        .section { display: none; animation: fadeIn 0.45s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.15em;
+            color: #2A2D62;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 26px;
+        }
+
+        .choice-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .choice-btn {
+            padding: 24px;
+            border: 2px solid #E4E6F0;
+            background: #fff;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+            font-size: 0.98em;
+            line-height: 1.55;
+            color: #444;
+        }
+
+        .choice-btn:hover {
+            border-color: #C06C84;
+            box-shadow: 0 8px 24px rgba(192, 108, 132, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .choice-btn.selected {
+            background: linear-gradient(135deg, #FF6B9D, #C06C84);
+            color: white;
+            border-color: #FF6B9D;
+        }
+
+        .choice-marker {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            border: 2px solid #D8D8E4;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 14px;
+            font-size: 0.8em;
+            font-weight: 700;
+            color: #999;
+        }
+
+        .choice-btn.selected .choice-marker {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.6);
+            color: white;
+        }
+
+        .scenario {
+            background: #F7F8FC;
+            padding: 24px 26px;
+            border-left: 4px solid #6C5B7B;
+            border-radius: 10px;
+            margin-bottom: 26px;
+        }
+
+        .scenario h3 { color: #2A2D62; margin-bottom: 12px; font-size: 1.15em; }
+        .scenario p { color: #555; line-height: 1.7; }
+
+        .scenario-options {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .option-btn {
+            padding: 18px 20px;
+            background: white;
+            border: 2px solid #E4E6F0;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .option-btn:hover {
+            border-color: #C06C84;
+            background: rgba(192, 108, 132, 0.04);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #FFEAF2, #FFF3E8);
+            border-color: #FF6B9D;
+        }
+
+        .option-radio {
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            border: 2px solid #D8D8E4;
+            margin-top: 2px;
+            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .option-btn.selected .option-radio { background: #FF6B9D; border-color: #FF6B9D; }
+        .option-btn.selected .option-radio::after {
+            content: '✓'; color: white; font-weight: bold; font-size: 0.8em;
+        }
+
+        .option-text { color: #444; line-height: 1.6; font-size: 0.96em; }
+
+        /* Likert */
+        .likert-statement {
+            font-size: 1.08em;
+            color: #2A2D62;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            padding: 22px 26px;
+            background: #F7F8FC;
+            border-left: 4px solid #6C5B7B;
+            border-radius: 10px;
+        }
+
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .likert-option {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .likert-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #E4E6F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #999;
+            background: white;
+            transition: all 0.25s ease;
+        }
+
+        .likert-option:hover .likert-circle {
+            border-color: #C06C84;
+        }
+
+        .likert-option.selected .likert-circle {
+            background: linear-gradient(135deg, #FF6B9D, #6C5B7B);
+            color: white;
+            border-color: #FF6B9D;
+            transform: scale(1.08);
+        }
+
+        .likert-anchors {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8em;
+            color: #999;
+            margin-bottom: 30px;
+            padding: 0 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 36px;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 0.98em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B9D, #6C5B7B);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(108, 91, 123, 0.3);
+        }
+
+        .btn-secondary {
+            background: #F1F1F6;
+            color: #2A2D62;
+            border: 2px solid #E4E6F0;
+        }
+
+        .btn-secondary:hover { background: #E4E6F0; }
+
+        .results-container { text-align: center; }
+
+        .result-title { font-size: 1.7em; color: #2A2D62; margin-bottom: 8px; }
+        .result-subtitle { color: #888; font-size: 0.95em; margin-bottom: 28px; }
+
+        .disciplines-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 36px;
+            text-align: left;
+        }
+
+        .discipline-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            border: 2px solid #EEEEF4;
+            transition: all 0.25s ease;
+        }
+
+        .discipline-card.rank-1 {
+            border-color: #FF6B9D;
+            background: linear-gradient(135deg, #FFF5F9, #FFFFFF);
+        }
+
+        .discipline-icon { font-size: 1.6em; margin-bottom: 10px; color: #6C5B7B; }
+        .discipline-name { font-weight: 700; color: #2A2D62; margin-bottom: 4px; font-size: 1.02em; }
+        .discipline-desc { font-size: 0.82em; color: #999; margin-bottom: 14px; min-height: 34px; }
+        .discipline-percentage { font-size: 1.7em; font-weight: 700; color: #C06C84; }
+
+        .discipline-bar {
+            width: 100%;
+            height: 7px;
+            background: #F0F0F5;
+            border-radius: 5px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .discipline-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B9D, #2A9D8F);
+        }
+
+        .result-message {
+            background: #F7F8FC;
+            border-left: 4px solid #6C5B7B;
+            padding: 22px 26px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            line-height: 1.75;
+            color: #333;
+            text-align: left;
+            font-size: 0.98em;
+        }
+
+        .result-message p { margin-bottom: 10px; }
+        .result-message p:last-child { margin-bottom: 0; }
+
+        .download-section {
+            background: #F7F8FC;
+            padding: 26px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .download-section h3 { color: #2A2D62; margin-bottom: 18px; font-size: 1.05em; }
+
+        .download-btn {
+            background: linear-gradient(135deg, #2A9D8F, #1E7D6F);
+            color: white;
+            margin: 4px 6px;
+            display: inline-block;
+        }
+
+        .download-btn:hover { transform: translateY(-2px); }
+
+        .error-message {
+            background: #FDECEC;
+            color: #B23A3A;
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            border-left: 4px solid #B23A3A;
+            display: none;
+            font-size: 0.92em;
+        }
+
+        .error-message.show { display: block; animation: shake 0.3s; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.78em;
+            color: rgba(255,255,255,0.75);
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .choice-container { grid-template-columns: 1fr; }
+            .disciplines-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.5em; }
+            .card { padding: 26px 22px; }
+            .meta-row { gap: 16px; }
+            .likert-circle { width: 38px; height: 38px; font-size: 0.85em; }
+            .likert-scale { gap: 6px; }
+            .likert-anchors { font-size: 0.68em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="blob-layer">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+        <div class="blob blob4"></div>
+    </div>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Introducción -->
+        <div id="intro-section" class="section active">
+            <div class="card">
+                <div class="header">
+                    <span class="eyebrow">Orientación vocacional</span>
+                    <h1>Instrumento de exploración vocacional en Ciencias Sociales y Humanas</h1>
+                    <p>Diseñado para estudiantes de grado 11 en proceso de elección de carrera universitaria.</p>
+                </div>
+
+                <div class="theory-note">
+                    Este ejercicio integra tres aproximaciones complementarias de la psicología vocacional: un módulo de
+                    <strong>elección forzada</strong>, fundamentado en las dimensiones de tareas laborales de Prediger
+                    (personas frente a ideas, e intervención directa frente a análisis estructural); un módulo de
+                    <strong>juicio situacional</strong>, que expone dilemas profesionales realistas; y un módulo de
+                    <strong>valores profesionales</strong>, en formato de escala Likert, que explora qué motivaciones
+                    de fondo —servicio directo, rigor normativo, liderazgo organizacional, comprensión cultural, entre
+                    otras— resultan más significativas para usted. Ningún instrumento breve determina de forma
+                    definitiva una vocación: el resultado debe entenderse como un punto de partida para la reflexión,
+                    no como un veredicto.
+                </div>
+
+                <div class="meta-row">
+                    <div class="meta-item"><i class="fas fa-clock"></i> 20–25 minutos</div>
+                    <div class="meta-item"><i class="fas fa-list-check"></i> 31 ítems en 3 módulos</div>
+                    <div class="meta-item"><i class="fas fa-graduation-cap"></i> 11 disciplinas evaluadas</div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button class="btn-primary" onclick="startModule1()" style="padding: 15px 40px;">
+                        Iniciar el instrumento
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 1 -->
+        <div id="module1-section" class="section">
+            <div class="card">
+                <div class="progress-wrapper">
+                    <div class="progress-info">
+                        <span>Módulo 1 · Intereses y preferencias de actividad</span>
+                        <span id="module1-progress">1/15</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="module1-bar" style="width: 0%;"></div></div>
+                </div>
+
+                <div class="section-title">Seleccione la actividad que le resulte más atractiva</div>
+                <div class="section-subtitle">No existen respuestas correctas o incorrectas; responda según su preferencia genuina.</div>
+
+                <div id="module1-content"></div>
+                <div class="error-message" id="error-module1">Seleccione una opción para continuar.</div>
+
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="backToIntro()">Atrás</button>
+                    <button class="btn-primary" onclick="nextModule1Question()">Siguiente</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 2 -->
+        <div id="module2-section" class="section">
+            <div class="card">
+                <div class="progress-wrapper">
+                    <div class="progress-info">
+                        <span>Módulo 2 · Juicio situacional</span>
+                        <span id="module2-progress">1/4</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="module2-bar" style="width: 0%;"></div></div>
+                </div>
+
+                <div class="section-title">Analice el escenario y elija el rol que asumiría</div>
+                <div class="section-subtitle">Cada escenario describe una problemática real; seleccione la función que preferiría desempeñar dentro del equipo interdisciplinario.</div>
+
+                <div id="module2-content"></div>
+                <div class="error-message" id="error-module2">Seleccione una opción para continuar.</div>
+
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="backToModule1From2()">Atrás</button>
+                    <button class="btn-primary" onclick="nextModule2Question()">Siguiente</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 3: Likert -->
+        <div id="module3-section" class="section">
+            <div class="card">
+                <div class="progress-wrapper">
+                    <div class="progress-info">
+                        <span>Módulo 3 · Valores profesionales</span>
+                        <span id="module3-progress">1/12</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="module3-bar" style="width: 0%;"></div></div>
+                </div>
+
+                <div class="section-title">Indique su grado de acuerdo con cada afirmación</div>
+                <div class="section-subtitle">Piense en lo que genuinamente valora en un futuro entorno profesional, no en lo que considera socialmente deseable.</div>
+
+                <div id="module3-content"></div>
+                <div class="error-message" id="error-module3">Seleccione un nivel de acuerdo para continuar.</div>
+
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="backToModule2From3()">Atrás</button>
+                    <button class="btn-primary" onclick="nextModule3Question()">Siguiente</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div id="results-section" class="section">
+            <div class="card">
+                <div class="results-container">
+                    <h2 class="result-title">Perfil de afinidad vocacional</h2>
+                    <p class="result-subtitle">Resultado orientativo, no diagnóstico. Discútalo con su orientador y familia.</p>
+
+                    <div class="result-message" id="result-message"></div>
+                    <div class="disciplines-grid" id="disciplines-results"></div>
+
+                    <div class="download-section">
+                        <h3>Guardar el resultado</h3>
+                        <button class="download-btn" onclick="downloadPDF()"><i class="fas fa-file-arrow-down"></i> Descargar PDF</button>
+                        <button class="download-btn" onclick="downloadImage()"><i class="fas fa-image"></i> Descargar imagen</button>
+                    </div>
+
+                    <div class="nav-buttons" data-html2canvas-ignore="true">
+                        <button class="btn-secondary" onclick="restartTest()" style="flex: 1;">Repetir el instrumento</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            Instrumento de carácter orientativo con fines pedagógicos, elaborado a partir de los marcos teóricos de<br>
+            Holland (RIASEC), Prediger (dimensiones de tareas) y Lent, Brown &amp; Hackett (teoría cognitivo-social de la carrera).
+        </div>
+    </div>
+
+    <!-- Librerías de renderizado -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        const module1Questions = [
+            {
+                question: "¿Qué actividad prefiere realizar?",
+                optionA: "Escuchar con atención a una persona relatar sus dificultades emocionales y acompañarla en la gestión de sus sentimientos.",
+                optionB: "Analizar bases de datos poblacionales para identificar patrones de bienestar en distintos grupos socioeconómicos.",
+                disciplineA: "Psicología", disciplineB: "Sociología"
+            },
+            {
+                question: "¿Cuál de estas tareas le resulta más atractiva?",
+                optionA: "Convivir durante un periodo prolongado con una comunidad para comprender, desde adentro, su sistema de creencias y sus rituales.",
+                optionB: "Redactar el articulado de un proyecto normativo que proteja los derechos territoriales de una comunidad.",
+                disciplineA: "Antropología", disciplineB: "Derecho"
+            },
+            {
+                question: "¿Qué prefiere hacer?",
+                optionA: "Visitar hogares en condición de vulnerabilidad para gestionar directamente el acceso a programas de asistencia estatal.",
+                optionB: "Diseñar un modelo que explique por qué ciertos sectores de la economía crecen más rápido que otros.",
+                disciplineA: "Trabajo Social", disciplineB: "Economía"
+            },
+            {
+                question: "¿Cuál actividad elegiría?",
+                optionA: "Reconstruir, a partir de archivos y testimonios, cómo se transformó una institución a lo largo de varias décadas.",
+                optionB: "Elaborar un argumento riguroso sobre los fundamentos éticos que deberían guiar una decisión pública controvertida.",
+                disciplineA: "Historia", disciplineB: "Filosofía"
+            },
+            {
+                question: "¿Qué prefiere?",
+                optionA: "Investigar y redactar un reportaje que exponga una problemática social ante la opinión pública.",
+                optionB: "Diseñar el plan estratégico y financiero de una organización para asegurar su crecimiento sostenible.",
+                disciplineA: "Comunicación Social y Periodismo", disciplineB: "Administración de Empresas"
+            },
+            {
+                question: "¿Cuál tarea prefiere asumir?",
+                optionA: "Representar a su país en una negociación internacional sobre cooperación entre Estados.",
+                optionB: "Defender ante un tribunal los derechos de una persona en un proceso judicial concreto.",
+                disciplineA: "Ciencia Política y Relaciones Internacionales", disciplineB: "Derecho"
+            },
+            {
+                question: "¿Qué actividad le atrae más?",
+                optionA: "Realizar una evaluación clínica individual para comprender el origen de una dificultad emocional.",
+                optionB: "Coordinar en terreno una intervención comunitaria dirigida a varias familias en simultáneo.",
+                disciplineA: "Psicología", disciplineB: "Trabajo Social"
+            },
+            {
+                question: "¿Cuál prefiere?",
+                optionA: "Aplicar una encuesta a gran escala para medir tendencias de opinión en la población general.",
+                optionB: "Realizar observación participante prolongada dentro de un grupo reducido para comprender su cultura.",
+                disciplineA: "Sociología", disciplineB: "Antropología"
+            },
+            {
+                question: "¿Qué tarea elegiría?",
+                optionA: "Formular un argumento filosófico sobre qué constituye una sociedad justa.",
+                optionB: "Documentar con rigor los hechos que explican el origen de un conflicto histórico.",
+                disciplineA: "Filosofía", disciplineB: "Historia"
+            },
+            {
+                question: "¿Cuál actividad prefiere?",
+                optionA: "Proyectar los ingresos y costos de una empresa para decidir si conviene expandir sus operaciones.",
+                optionB: "Estudiar cómo las políticas macroeconómicas afectan el empleo en una región del país.",
+                disciplineA: "Administración de Empresas", disciplineB: "Economía"
+            },
+            {
+                question: "¿Qué prefiere hacer?",
+                optionA: "Investigar y verificar una noticia antes de publicarla, contrastando varias fuentes.",
+                optionB: "Analizar el discurso de un candidato para identificar sus principales estrategias de persuasión.",
+                disciplineA: "Comunicación Social y Periodismo", disciplineB: "Ciencia Política y Relaciones Internacionales"
+            },
+            {
+                question: "¿Cuál actividad elegiría?",
+                optionA: "Representar legalmente a un cliente en un proceso de conciliación laboral.",
+                optionB: "Acompañar directamente a una familia en crisis para restablecer la comunicación entre sus miembros.",
+                disciplineA: "Derecho", disciplineB: "Trabajo Social"
+            },
+            {
+                question: "¿Qué prefiere?",
+                optionA: "Vivir una temporada en una región distinta a la suya para documentar sus prácticas culturales.",
+                optionB: "Producir un reportaje audiovisual que narre la identidad de una comunidad para un público amplio.",
+                disciplineA: "Antropología", disciplineB: "Comunicación Social y Periodismo"
+            },
+            {
+                question: "¿Cuál tarea le atrae más?",
+                optionA: "Explorar los procesos mentales que explican por qué las personas toman ciertas decisiones.",
+                optionB: "Examinar los principios que deberían regular el uso ético de una nueva tecnología.",
+                disciplineA: "Psicología", disciplineB: "Filosofía"
+            },
+            {
+                question: "¿Qué actividad prefiere?",
+                optionA: "Estudiar cómo se distribuye la riqueza entre distintos grupos sociales de un país.",
+                optionB: "Analizar el comportamiento de los consumidores para orientar la estrategia comercial de una empresa.",
+                disciplineA: "Sociología", disciplineB: "Administración de Empresas"
+            }
+        ];
+
+        const module2Scenarios = [
+            {
+                title: "Crisis de migración en un contexto urbano",
+                description: "Un número considerable de personas en situación de desplazamiento ha llegado recientemente a su ciudad. Existen tensiones con la población local, escasez de recursos y afectaciones emocionales en la población infantil. Una organización interdisciplinaria lo convoca para integrarse al equipo de respuesta. ¿Qué función preferiría asumir?",
+                options: [
+                    { text: "Diseñar y aplicar un programa de acompañamiento psicológico dirigido a los menores afectados por el desplazamiento.", discipline: "Psicología" },
+                    { text: "Coordinar en terreno la entrega de ayudas, la gestión de refugios temporales y el enlace con los programas estatales de asistencia.", discipline: "Trabajo Social" },
+                    { text: "Diseñar y aplicar encuestas para dimensionar estadísticamente el fenómeno y su impacto en la economía local.", discipline: "Sociología" },
+                    { text: "Convivir con la comunidad migrante durante varias semanas para documentar en profundidad sus prácticas culturales y estrategias de adaptación.", discipline: "Antropología" },
+                    { text: "Investigar y producir contenido periodístico que informe a la ciudadanía y contrarreste narrativas de rechazo hacia los migrantes.", discipline: "Comunicación Social y Periodismo" },
+                    { text: "Asesorar jurídicamente a las familias migrantes en sus procesos de regularización migratoria.", discipline: "Derecho" }
+                ]
+            },
+            {
+                title: "Amenaza de demolición de un barrio histórico",
+                description: "Un barrio tradicional del centro de la ciudad enfrenta demolición parcial para dar paso a un proyecto inmobiliario. Los residentes se oponen por la pérdida de su patrimonio y su vivienda. La administración municipal convoca a un panel de expertos para proponer una salida. ¿Qué papel preferiría desempeñar?",
+                options: [
+                    { text: "Investigar en archivos históricos para sustentar el valor patrimonial del sector y argumentar su protección legal.", discipline: "Historia" },
+                    { text: "Formular la política pública municipal que equilibre el desarrollo urbano con la protección de las comunidades residentes.", discipline: "Ciencia Política y Relaciones Internacionales" },
+                    { text: "Mediar entre inversionistas, autoridades y líderes comunitarios hasta alcanzar un acuerdo jurídicamente vinculante.", discipline: "Derecho" },
+                    { text: "Estudiar el efecto psicológico del desarraigo en los residentes de mayor edad ante la pérdida de su vivienda.", discipline: "Psicología" },
+                    { text: "Analizar cómo se reconfiguran las relaciones sociales y de vecindad cuando una comunidad es desplazada de su territorio histórico.", discipline: "Sociología" }
+                ]
+            },
+            {
+                title: "Crisis financiera y laboral en una empresa familiar",
+                description: "Una empresa mediana atraviesa dificultades financieras que obligan a considerar despidos. El ambiente laboral se ha deteriorado y existe incertidumbre entre los empleados. La dirección solicita apoyo externo antes de tomar decisiones. ¿Qué función preferiría asumir?",
+                options: [
+                    { text: "Reestructurar los procesos internos y el modelo de gestión para asegurar la viabilidad de la empresa.", discipline: "Administración de Empresas" },
+                    { text: "Analizar las condiciones del mercado y proyectar distintos escenarios financieros para sustentar la decisión.", discipline: "Economía" },
+                    { text: "Evaluar el impacto emocional de la incertidumbre en los empleados y proponer estrategias para el manejo del estrés laboral.", discipline: "Psicología" },
+                    { text: "Acompañar a las familias de los empleados que eventualmente sean desvinculados en la búsqueda de alternativas de sostén.", discipline: "Trabajo Social" },
+                    { text: "Revisar que cualquier proceso de desvinculación cumpla con la normatividad laboral vigente.", discipline: "Derecho" }
+                ]
+            },
+            {
+                title: "Desinformación durante una campaña electoral",
+                description: "Durante una contienda electoral circulan de forma masiva noticias falsas en redes sociales, lo que polariza a la opinión pública. Un centro de estudios lo convoca para analizar el fenómeno. ¿Qué línea de trabajo preferiría asumir?",
+                options: [
+                    { text: "Analizar las estrategias discursivas y electorales de los candidatos y su efecto en la intención de voto.", discipline: "Ciencia Política y Relaciones Internacionales" },
+                    { text: "Verificar sistemáticamente el contenido de las publicaciones y elaborar reportes de contraste con fuentes confiables.", discipline: "Comunicación Social y Periodismo" },
+                    { text: "Medir mediante encuestas cómo se distribuye la polarización política entre distintos grupos poblacionales.", discipline: "Sociología" },
+                    { text: "Examinar los dilemas éticos que plantea la difusión intencional de información falsa en democracia.", discipline: "Filosofía" },
+                    { text: "Estudiar cómo distintas comunidades locales interpretan y reciben culturalmente los mensajes políticos.", discipline: "Antropología" }
+                ]
+            }
+        ];
+
+        const module3Statements = [
+            {
+                text: "Me resulta más satisfactorio ver el efecto inmediato de mi trabajo en la vida de una persona concreta, antes que esperar resultados a largo plazo.",
+                weights: [{ discipline: "Trabajo Social", w: 1.0 }, { discipline: "Psicología", w: 0.6 }]
+            },
+            {
+                text: "Prefiero fundamentar mis decisiones en evidencia estadística y datos verificables, más que en la intuición o la experiencia directa.",
+                weights: [{ discipline: "Sociología", w: 1.0 }, { discipline: "Economía", w: 0.6 }]
+            },
+            {
+                text: "Me interesa comprender por qué personas de culturas distintas a la mía piensan y actúan como lo hacen.",
+                weights: [{ discipline: "Antropología", w: 1.0 }, { discipline: "Comunicación Social y Periodismo", w: 0.4 }]
+            },
+            {
+                text: "Disfruto debatir sobre los principios que deberían regir una sociedad justa, incluso sin llegar a una conclusión definitiva.",
+                weights: [{ discipline: "Filosofía", w: 1.0 }, { discipline: "Ciencia Política y Relaciones Internacionales", w: 0.4 }]
+            },
+            {
+                text: "Me atrae la idea de liderar equipos y tomar decisiones estratégicas dentro de una organización.",
+                weights: [{ discipline: "Administración de Empresas", w: 1.0 }, { discipline: "Ciencia Política y Relaciones Internacionales", w: 0.4 }]
+            },
+            {
+                text: "Prefiero investigar y contar historias que informen a la sociedad sobre asuntos de interés público.",
+                weights: [{ discipline: "Comunicación Social y Periodismo", w: 1.0 }]
+            },
+            {
+                text: "Me interesa cómo se distribuyen el poder y los recursos entre países, y qué factores explican los conflictos internacionales.",
+                weights: [{ discipline: "Ciencia Política y Relaciones Internacionales", w: 1.0 }]
+            },
+            {
+                text: "Valoro profundamente que exista un marco de normas claras que garantice la justicia y resuelva los conflictos entre las personas.",
+                weights: [{ discipline: "Derecho", w: 1.0 }]
+            },
+            {
+                text: "Disfruto reconstruir el pasado a partir de documentos, archivos y testimonios para comprender el presente.",
+                weights: [{ discipline: "Historia", w: 1.0 }]
+            },
+            {
+                text: "Me motiva acompañar procesos de crecimiento económico y estabilidad financiera, tanto personal como institucional.",
+                weights: [{ discipline: "Economía", w: 1.0 }, { discipline: "Administración de Empresas", w: 0.4 }]
+            },
+            {
+                text: "Prefiero trabajar directamente con las emociones y los procesos internos de las personas, más que con estructuras sociales abstractas.",
+                weights: [{ discipline: "Psicología", w: 1.0 }]
+            },
+            {
+                text: "Me interesa participar activamente en la transformación de las condiciones de vida de comunidades vulnerables.",
+                weights: [{ discipline: "Trabajo Social", w: 1.0 }, { discipline: "Sociología", w: 0.4 }]
+            }
+        ];
+
+        const disciplineInfo = {
+            "Psicología": { icon: "fa-brain", desc: "Procesos mentales, conducta y bienestar emocional" },
+            "Trabajo Social": { icon: "fa-people-arrows", desc: "Intervención social directa y comunitaria" },
+            "Sociología": { icon: "fa-chart-column", desc: "Estructuras sociales y análisis poblacional" },
+            "Antropología": { icon: "fa-earth-americas", desc: "Cultura, etnografía e inmersión comunitaria" },
+            "Ciencia Política y Relaciones Internacionales": { icon: "fa-landmark", desc: "Instituciones, poder y política exterior" },
+            "Derecho": { icon: "fa-scale-balanced", desc: "Normatividad y resolución de conflictos" },
+            "Historia": { icon: "fa-scroll", desc: "Investigación documental e interpretación del pasado" },
+            "Comunicación Social y Periodismo": { icon: "fa-newspaper", desc: "Investigación, narrativa y medios" },
+            "Administración de Empresas": { icon: "fa-briefcase", desc: "Gestión organizacional y estrategia" },
+            "Economía": { icon: "fa-coins", desc: "Mercados, políticas económicas y análisis cuantitativo" },
+            "Filosofía": { icon: "fa-lightbulb", desc: "Pensamiento crítico, ética y fundamentación teórica" }
+        };
+
+        let currentModule1 = 0;
+        let currentModule2 = 0;
+        let currentModule3 = 0;
+        let scores = {};
+        let selectedM1 = null;
+        let selectedM2 = null;
+        let selectedM3 = null;
+
+        Object.keys(disciplineInfo).forEach(d => { scores[d] = 0; });
+
+        function startModule1() {
+            showSection("module1-section");
+            showModule1Question();
+        }
+
+        function showModule1Question() {
+            const q = module1Questions[currentModule1];
+            let html = `
+                <p style="font-size: 1.05em; color: #2A2D62; margin-bottom: 22px; font-weight: 600;">${q.question}</p>
+                <div class="choice-container">
+                    <div class="choice-btn ${selectedM1 === 'A' ? 'selected' : ''}" onclick="selectM1('A')">
+                        <div class="choice-marker">A</div>
+                        <p>${q.optionA}</p>
+                    </div>
+                    <div class="choice-btn ${selectedM1 === 'B' ? 'selected' : ''}" onclick="selectM1('B')">
+                        <div class="choice-marker">B</div>
+                        <p>${q.optionB}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById("module1-content").innerHTML = html;
+            updateProgressBar("module1", currentModule1, module1Questions.length);
+        }
+
+        function selectM1(opt) {
+            selectedM1 = opt;
+            showModule1Question();
+            document.getElementById("error-module1").classList.remove("show");
+        }
+
+        function nextModule1Question() {
+            if (selectedM1 === null) {
+                document.getElementById("error-module1").classList.add("show");
+                return;
+            }
+            const q = module1Questions[currentModule1];
+            if (selectedM1 === 'A') {
+                scores[q.disciplineA] = (scores[q.disciplineA] || 0) + 1;
+            } else {
+                scores[q.disciplineB] = (scores[q.disciplineB] || 0) + 1;
+            }
+
+            if (currentModule1 < module1Questions.length - 1) {
+                currentModule1++;
+                selectedM1 = null;
+                showModule1Question();
+            } else {
+                startModule2();
+            }
+        }
+
+        function startModule2() {
+            currentModule2 = 0;
+            selectedM2 = null;
+            showSection("module2-section");
+            showModule2Question();
+        }
+
+        function showModule2Question() {
+            const s = module2Scenarios[currentModule2];
+            let html = `
+                <div class="scenario">
+                    <h3>${s.title}</h3>
+                    <p>${s.description}</p>
+                </div>
+                <div class="scenario-options">
+            `;
+            s.options.forEach((opt, idx) => {
+                html += `
+                    <div class="option-btn ${selectedM2 === idx ? 'selected' : ''}" onclick="selectM2(${idx})">
+                        <div class="option-radio"></div>
+                        <div class="option-text">${opt.text}</div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById("module2-content").innerHTML = html;
+            updateProgressBar("module2", currentModule2, module2Scenarios.length);
+        }
+
+        function selectM2(idx) {
+            selectedM2 = idx;
+            showModule2Question();
+            document.getElementById("error-module2").classList.remove("show");
+        }
+
+        function nextModule2Question() {
+            if (selectedM2 === null) {
+                document.getElementById("error-module2").classList.add("show");
+                return;
+            }
+            const opt = module2Scenarios[currentModule2].options[selectedM2];
+            scores[opt.discipline] = (scores[opt.discipline] || 0) + 2;
+
+            if (currentModule2 < module2Scenarios.length - 1) {
+                currentModule2++;
+                selectedM2 = null;
+                showModule2Question();
+            } else {
+                startModule3();
+            }
+        }
+
+        function backToModule1From2() {
+            if (currentModule2 > 0) {
+                currentModule2--;
+                selectedM2 = null;
+                showModule2Question();
+            } else {
+                showSection("module1-section");
+                currentModule1 = module1Questions.length - 1;
+                selectedM1 = 'A';
+                showModule1Question();
+            }
+        }
+
+        function startModule3() {
+            currentModule3 = 0;
+            selectedM3 = null;
+            showSection("module3-section");
+            showModule3Question();
+        }
+
+        function showModule3Question() {
+            const item = module3Statements[currentModule3];
+            const labels = ["1", "2", "3", "4", "5"];
+            let html = `
+                <div class="likert-statement">${item.text}</div>
+                <div class="likert-scale">
+            `;
+            labels.forEach((lbl, idx) => {
+                const val = idx + 1;
+                html += `
+                    <div class="likert-option ${selectedM3 === val ? 'selected' : ''}" onclick="selectM3(${val})">
+                        <div class="likert-circle">${lbl}</div>
+                    </div>
+                `;
+            });
+            html += `</div>
+                <div class="likert-anchors">
+                    <span>Totalmente en desacuerdo</span>
+                    <span>Totalmente de acuerdo</span>
+                </div>
+            `;
+            document.getElementById("module3-content").innerHTML = html;
+            updateProgressBar("module3", currentModule3, module3Statements.length);
+        }
+
+        function selectM3(val) {
+            selectedM3 = val;
+            showModule3Question();
+            document.getElementById("error-module3").classList.remove("show");
+        }
+
+        function nextModule3Question() {
+            if (selectedM3 === null) {
+                document.getElementById("error-module3").classList.add("show");
+                return;
+            }
+            const item = module3Statements[currentModule3];
+            item.weights.forEach(w => {
+                scores[w.discipline] = (scores[w.discipline] || 0) + (selectedM3 * w.w * 0.4);
+            });
+
+            if (currentModule3 < module3Statements.length - 1) {
+                currentModule3++;
+                selectedM3 = null;
+                showModule3Question();
+            } else {
+                showResults();
+            }
+        }
+
+        function backToModule2From3() {
+            if (currentModule3 > 0) {
+                currentModule3--;
+                selectedM3 = null;
+                showModule3Question();
+            } else {
+                showSection("module2-section");
+                currentModule2 = module2Scenarios.length - 1;
+                selectedM2 = 0;
+                showModule2Question();
+            }
+        }
+
+        function showResults() {
+            showSection("results-section");
+
+            const total = Object.values(scores).reduce((a, b) => a + b, 0);
+            const ranking = Object.entries(scores)
+                .filter(([k, v]) => v > 0)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 6);
+
+            const topDiscipline = ranking[0][0];
+            const percentage = Math.round((ranking[0][1] / total) * 100);
+
+            let message = `<p>Su patrón de respuestas —considerando intereses de actividad, decisiones ante escenarios profesionales y valores declarados— muestra la mayor afinidad relativa con <strong>${topDiscipline}</strong> (${percentage}% del total de puntos obtenidos).</p>`;
+
+            if (ranking[1]) {
+                const sec = Math.round((ranking[1][1] / total) * 100);
+                message += `<p>Le sigue <strong>${ranking[1][0]}</strong> (${sec}%), lo que sugiere un perfil que también podría beneficiarse de programas interdisciplinares o énfasis que combinen ambos campos.</p>`;
+            }
+
+            message += `<p>Este resultado es orientativo: la elección de carrera debe complementarse con información sobre planes de estudio, conversaciones con profesionales en ejercicio y, de ser posible, la asistencia a clases o actividades de inmersión en los programas de mayor interés.</p>`;
+
+            document.getElementById("result-message").innerHTML = message;
+
+            let html = ``;
+            ranking.forEach(([discipline, score], i) => {
+                const pct = Math.round((score / total) * 100);
+                const info = disciplineInfo[discipline] || { icon: "fa-book", desc: "" };
+                html += `
+                    <div class="discipline-card ${i === 0 ? 'rank-1' : ''}">
+                        <div class="discipline-icon"><i class="fas ${info.icon}"></i></div>
+                        <div class="discipline-name">${discipline}</div>
+                        <div class="discipline-desc">${info.desc}</div>
+                        <div class="discipline-percentage">${pct}%</div>
+                        <div class="discipline-bar"><div class="discipline-bar-fill" style="width: ${pct}%;"></div></div>
+                    </div>
+                `;
+            });
+            document.getElementById("disciplines-results").innerHTML = html;
+
+            window.testResults = { discipline: topDiscipline, percentage: percentage, ranking: ranking, total: total };
+        }
+
+        function updateProgressBar(module, current, total) {
+            const pct = ((current + 1) / total) * 100;
+            document.getElementById(`${module}-bar`).style.width = pct + "%";
+            document.getElementById(`${module}-progress`).textContent = `${current + 1}/${total}`;
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+            document.getElementById(sectionId).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        function backToIntro() {
+            currentModule1 = 0;
+            selectedM1 = null;
+            Object.keys(scores).forEach(k => { scores[k] = 0; });
+            showSection("intro-section");
+        }
+
+        function restartTest() {
+            currentModule1 = 0;
+            currentModule2 = 0;
+            currentModule3 = 0;
+            selectedM1 = null;
+            selectedM2 = null;
+            selectedM3 = null;
+            Object.keys(scores).forEach(k => { scores[k] = 0; });
+            showSection("intro-section");
+        }
+
+        function downloadPDF() {
+            const element = document.querySelector("#results-section .card");
+            const opt = {
+                margin: 10,
+                filename: `Perfil-Vocacional-CCSS-${Date.now()}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, backgroundColor: '#ffffff' },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function downloadImage() {
+            const targetElement = document.querySelector("#results-section .card");
+            
+            html2canvas(targetElement, {
+                backgroundColor: '#ffffff',
+                scale: 3,
+                useCORS: true,
+                logging: false,
+                onclone: (clonedDoc) => {
+                    const clonedCard = clonedDoc.querySelector("#results-section .card");
+                    if (clonedCard) {
+                        clonedCard.style.backdropFilter = "none";
+                        clonedCard.style.webkitBackdropFilter = "none";
+                        clonedCard.style.backgroundColor = "#ffffff";
+                    }
+                    const downloadSec = clonedDoc.querySelector(".download-section");
+                    if (downloadSec) downloadSec.style.display = "none";
+                }
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Perfil-Vocacional-CCSS-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
